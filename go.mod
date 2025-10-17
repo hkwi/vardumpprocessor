@@ -1,4 +1,4 @@
-module github.com/hkwi/debugprocessor
+module github.com/hkwi/vardumpprocessor
 
 go 1.25.3
 

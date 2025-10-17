@@ -7,7 +7,7 @@ receivers:
         include_metadata: true
 
 processors:
-  debugprocessor:
+  vardumpprocessor:
 
 exporters:
   debug:
@@ -16,7 +16,7 @@ service:
   pipelines:
     logs:
       receivers: [otlp]
-      processors: [debugprocessor]
+      processors: [vardumpprocessor]
       exporters: [debug]
   telemetry:
     logs:

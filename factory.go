@@ -24,7 +24,7 @@ func (c *Config) Validate() error {
 
 func NewFactory() processor.Factory {
 	return processor.NewFactory(
-		component.MustNewType("debugprocessor"),
+		component.MustNewType("vardumpprocessor"),
 		func() component.Config {
 			return &Config{}
 		},
@@ -52,7 +52,7 @@ func logClient(set processor.Settings, ctx context.Context) {
 		}
 	}
 	fields = append(fields, zap.String("client.address", info.Addr.String()))
-	set.Logger.Debug("debugprocessor", zap.Any("client", fields))
+	set.Logger.Debug("vardumpprocessor", zap.Any("client", fields))
 }
 
 func createLog(ctx context.Context, set processor.Settings, cfg component.Config, next consumer.Logs) (processor.Logs, error) {
