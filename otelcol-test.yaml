@@ -1,0 +1,25 @@
+receivers:
+  otlp:
+    protocols:
+      http:
+        include_metadata: true
+      grpc:
+        include_metadata: true
+
+processors:
+  debugprocessor:
+
+exporters:
+  debug:
+
+service:
+  pipelines:
+    logs:
+      receivers: [otlp]
+      processors: [debugprocessor]
+      exporters: [debug]
+  telemetry:
+    logs:
+      level: DEBUG
+    metrics:
+      level: none

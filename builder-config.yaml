@@ -1,0 +1,17 @@
+dist:
+  name: otelcol-debug
+  description: debug processor for OpenTelemetry Collector.
+  output_path: ./dist
+
+exporters:
+  - gomod: go.opentelemetry.io/collector/exporter/debugexporter v0.137.0
+  - gomod: go.opentelemetry.io/collector/exporter/otlpexporter v0.137.0
+  - gomod: github.com/open-telemetry/opentelemetry-collector-contrib/exporter/fileexporter v0.137.0
+
+receivers:
+  - gomod: go.opentelemetry.io/collector/receiver/otlpreceiver v0.137.0
+  - gomod: github.com/open-telemetry/opentelemetry-collector-contrib/receiver/filelogreceiver v0.137.0
+
+processors:
+  - gomod: github.com/hkwi/debugprocessor v0.0.0
+    path: ./
