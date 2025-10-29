@@ -24,7 +24,7 @@ func (c *Config) Validate() error {
 
 func NewFactory() processor.Factory {
 	return processor.NewFactory(
-		component.MustNewType("vardumpprocessor"),
+		component.MustNewType("vardump"),
 		func() component.Config {
 			return &Config{}
 		},
